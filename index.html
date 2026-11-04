@@ -260,6 +260,30 @@
     gap:28px;
   }
 
+  /* Both columns share one row track set, so every card is the same size */
+  .projects-grid{
+    grid-template-rows:auto repeat(3,1fr);
+    row-gap:28px;
+  }
+
+  .project-col{
+    display:grid;
+    grid-row:1 / span 4;
+    grid-template-rows:subgrid;
+    row-gap:28px;
+    min-width:0;
+  }
+
+  .col-head{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    color:var(--teal);
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    padding-bottom:12px;
+    border-bottom:1px solid var(--line);
+  }
+
   .project-panel{
     border:1px solid var(--line);
     border-radius:14px;
@@ -357,7 +381,8 @@
 
   @media (max-width:860px){
     .cred-grid{grid-template-columns:1fr;}
-    .projects-grid{grid-template-columns:1fr;}
+    .projects-grid{grid-template-columns:1fr;grid-template-rows:none;}
+    .project-col{grid-row:auto;display:flex;flex-direction:column;gap:28px;}
     .project-panel{padding:36px 28px;}
     section{padding:80px 6vw;}
     .nav-links{display:none;}
@@ -476,56 +501,74 @@
 
 <section id="projects">
   <div class="section-head">
-    <div class="section-tag">AWS Infrastructure</div>
-    <div class="section-title">Projects built and deployed on AWS</div>
+    <div class="section-tag">Projects</div>
+    <div class="section-title">Projects built on AWS and Docker</div>
   </div>
 
   <div class="projects-grid">
-    <div class="project-panel">
-      <div class="proj-content">
-        <div class="proj-index">01 / Static Hosting</div>
-        <div class="proj-title">Static Website</div>
-        <p class="proj-desc">A fully static site deployed on AWS, served globally with low latency and high availability.</p>
-        <a href="https://staticsite.bandarkarami.com/projects/s3-project.html" class="launch-btn">
-          View Project
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
-        </a>
+    <div class="project-col">
+      <div class="col-head">AWS Infrastructure</div>
+      <div class="project-panel">
+        <div class="proj-content">
+          <div class="proj-index">01 / Static Hosting</div>
+          <div class="proj-title">Static Website</div>
+          <p class="proj-desc">A fully static site deployed on AWS, served globally with low latency and high availability.</p>
+          <a href="https://staticsite.bandarkarami.com/projects/s3-project.html" class="launch-btn">
+            View Project
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="project-panel">
+        <div class="proj-content">
+          <div class="proj-index">02 / Serverless Architecture</div>
+          <div class="proj-title">Serverless Architecture</div>
+          <p class="proj-desc">A file lands in S3. Its metadata lands in DynamoDB. No server ever runs.</p>
+          <a href="https://staticsite.bandarkarami.com/projects/serverless-upload.html" class="launch-btn">
+            View Project
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="project-panel">
+        <div class="proj-content">
+          <div class="proj-index">03 / Event-Driven Architecture</div>
+          <div class="proj-title">Event-Driven Serverless Architecture</div>
+          <p class="proj-desc">An S3 upload triggers a Lambda function, which publishes to SNS/SQS and updates DynamoDB — fully decoupled, scaling on events alone.</p>
+          <a href="https://staticsite.bandarkarami.com/projects/aws-event-driven-architecture.html" class="launch-btn">
+            View Project
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
       </div>
     </div>
 
-    <div class="project-panel">
-      <div class="proj-content">
-        <div class="proj-index">02 / Serverless Architecture</div>
-        <div class="proj-title">Serverless Architecture</div>
-        <p class="proj-desc">A file lands in S3. Its metadata lands in DynamoDB. No server ever runs.</p>
-        <a href="https://staticsite.bandarkarami.com/projects/serverless-upload.html" class="launch-btn">
-          View Project
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
-        </a>
+    <div class="project-col" id="docker">
+      <div class="col-head">Docker</div>
+      <div class="project-panel">
+        <div class="proj-content">
+          <div class="proj-index">01 / Containers</div>
+          <div class="proj-title">Docker Mini Projects</div>
+          <p class="proj-desc">Hands-on Docker: containerize a web application, save the container as an image, and mount a local drive into the container.</p>
+          <a href="https://staticsite.bandarkarami.com/projects/Docker-Mini-Projects.html" class="launch-btn">
+            View Project
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
       </div>
-    </div>
 
-    <div class="project-panel">
-      <div class="proj-content">
-        <div class="proj-index">03 / Event-Driven Architecture</div>
-        <div class="proj-title">Event-Driven Serverless Architecture</div>
-        <p class="proj-desc">An S3 upload triggers a Lambda function, which publishes to SNS/SQS and updates DynamoDB — fully decoupled, scaling on events alone.</p>
-        <a href="https://staticsite.bandarkarami.com/projects/aws-event-driven-architecture.html" class="launch-btn">
-          View Project
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
-        </a>
-      </div>
-    </div>
-
-    <div class="project-panel">
-      <div class="proj-content">
-        <div class="proj-index">04 / Containers</div>
-        <div class="proj-title">Docker Mini Projects</div>
-        <p class="proj-desc">Hands-on Docker: containerize a web application, save the container as an image, and mount a local drive into the container.</p>
-        <a href="https://staticsite.bandarkarami.com/projects/Docker-Mini-Projects.html" class="launch-btn">
-          View Project
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
-        </a>
+      <div class="project-panel">
+        <div class="proj-content">
+          <div class="proj-index">02 / Orchestration</div>
+          <div class="proj-title">Docker Swarm Cluster</div>
+          <p class="proj-desc">A six-node Docker Swarm (three managers, three workers) on one Mac using Docker-in-Docker. Scale a service, drain nodes and watch Swarm reschedule tasks.</p>
+          <a href="https://staticsite.bandarkarami.com/projects/docker-swarm.html" class="launch-btn">
+            View Project
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
       </div>
     </div>
   </div>
