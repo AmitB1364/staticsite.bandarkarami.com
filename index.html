@@ -262,13 +262,13 @@
 
   /* Both columns share one row track set, so every card is the same size */
   .projects-grid{
-    grid-template-rows:auto repeat(3,1fr);
+    grid-template-rows:auto repeat(4,1fr);
     row-gap:28px;
   }
 
   .project-col{
     display:grid;
-    grid-row:1 / span 4;
+    grid-row:1 / span 5;
     grid-template-rows:subgrid;
     row-gap:28px;
     min-width:0;
@@ -398,6 +398,35 @@
     *{animation:none !important; transition:none !important;}
   }
 </style>
+<script>
+  (function(n,i,v,r,s,c,x,z){x=window.AwsRumClient={q:[],n:n,i:i,v:v,r:r,c:c};window[n]=function(c,p){x.q.push({c:c,p:p});};z=document.createElement('script');z.async=true;z.src=s;document.head.insertBefore(z,document.head.getElementsByTagName('script')[0]);})(
+    'cwr',
+    '58935cf7-fec4-487c-853c-b8706679623b',
+    '1.0.0',
+    'ap-south-1',
+    'https://client.rum.us-east-1.amazonaws.com/1.19.0/cwr.js',
+    {
+      sessionSampleRate: 1 ,
+      identityPoolId: "ap-south-1:9341f375-8ff9-41b8-986f-dca71702f034" ,
+      endpoint: "https://dataplane.rum.ap-south-1.amazonaws.com" ,
+      telemetries: ["performance","errors","http"] ,
+      allowCookies: true ,
+      enableXRay: false ,
+      signing: true // If you have a public resource policy and wish to send unsigned requests please set this to false
+    }
+  );
+</script>
+<script>
+  fetch('https://api.ipify.org?format=json')
+    .then(r => r.json())
+    .then(d => {
+      cwr('recordEvent', {
+        type: 'visitor_ip',
+        data: { ip: d.ip, page: location.pathname }
+      });
+    })
+    .catch(() => {});
+</script>
 </head>
 <body>
 
@@ -538,6 +567,18 @@
           <div class="proj-title">Event-Driven Serverless Architecture</div>
           <p class="proj-desc">An S3 upload triggers a Lambda function, which publishes to SNS/SQS and updates DynamoDB — fully decoupled, scaling on events alone.</p>
           <a href="https://staticsite.bandarkarami.com/projects/aws-event-driven-architecture.html" class="launch-btn">
+            View Project
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="project-panel">
+        <div class="proj-content">
+          <div class="proj-index">04 / Kubernetes</div>
+          <div class="proj-title">EKS Cluster</div>
+          <p class="proj-desc">A multi-tier voting app deployed on Amazon EKS &mdash; containerized workloads orchestrated by Kubernetes on managed AWS infrastructure.</p>
+          <a href="https://staticsite.bandarkarami.com/projects/eks-voting_app.html" class="launch-btn">
             View Project
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
           </a>
