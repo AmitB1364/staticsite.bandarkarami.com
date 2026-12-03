@@ -30,7 +30,37 @@ details{margin:10px 0}summary{cursor:pointer;color:var(--accent);font-weight:600
 a{color:var(--accent)}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #lb{position:fixed;inset:0;background:rgba(5,12,20,.9);display:flex;align-items:center;justify-content:center;padding:24px;z-index:9;cursor:zoom-out}#lb[hidden]{display:none}#lb img{max-width:100%;max-height:100%;border-radius:6px}
 @media(max-width:860px){body{display:block}#toc{position:static;height:auto;border:0;border-bottom:1px solid var(--line);flex-direction:row;flex-wrap:wrap}#toc a:not(.part){display:none}main{padding:24px 16px 60px}.step{margin-left:14px;padding-left:22px}dl{grid-template-columns:1fr}}
-</style></head><body>
+</style>
+<script>
+  (function(n,i,v,r,s,c,x,z){x=window.AwsRumClient={q:[],n:n,i:i,v:v,r:r,c:c};window[n]=function(c,p){x.q.push({c:c,p:p});};z=document.createElement('script');z.async=true;z.src=s;document.head.insertBefore(z,document.head.getElementsByTagName('script')[0]);})(
+    'cwr',
+    '58935cf7-fec4-487c-853c-b8706679623b',
+    '1.0.0',
+    'ap-south-1',
+    'https://client.rum.us-east-1.amazonaws.com/1.19.0/cwr.js',
+    {
+      sessionSampleRate: 1 ,
+      identityPoolId: "ap-south-1:9341f375-8ff9-41b8-986f-dca71702f034" ,
+      endpoint: "https://dataplane.rum.ap-south-1.amazonaws.com" ,
+      telemetries: ["performance","errors","http"] ,
+      allowCookies: true ,
+      enableXRay: false ,
+      signing: true // If you have a public resource policy and wish to send unsigned requests please set this to false
+    }
+  );
+</script>
+<script>
+  fetch('https://api.ipify.org?format=json')
+    .then(r => r.json())
+    .then(d => {
+      cwr('recordEvent', {
+        type: 'visitor_ip',
+        data: { ip: d.ip, page: location.pathname }
+      });
+    })
+    .catch(() => {});
+</script>
+</head><body>
 <nav id="toc"><b>Contents</b><a class="part" href="#setup">Part 1: Build the cluster</a><a class="step" href="#s1">1. Install Docker on your Mac</a><a class="step" href="#s2">2. Initialize the Swarm</a><a class="step" href="#s3">3. Create the manager-2 and manager-3 containers</a><a class="step" href="#s4">4. Get the worker join token</a><a class="step" href="#s5">5. Join manager-2 and manager-3 to the swarm</a><a class="step" href="#s6">6. Promote them to managers</a><a class="step" href="#s7">7. Create the worker node containers</a><a class="step" href="#s8">8. Join the containers to the swarm as workers</a><a class="step" href="#s9">9. Deploy docker-web-app as a service</a><a class="part" href="#monitoring">Part 2: Monitor and test the cluster</a><a class="step" href="#m1">1. Check images</a><a class="step" href="#m2">2. Check running containers</a><a class="step" href="#m3">3. Check the three manager nodes</a><a class="step" href="#m4">4. Scale out the service</a><a class="step" href="#m5">5. Check how tasks are distributed</a><a class="step" href="#m6">6. Drain a manager to simulate maintenance</a><a class="step" href="#m7">7. Bring the node back to Active</a><a class="step" href="#m8">8. Rebalance the cluster</a><a class="step" href="#m9">9. Drain the three worker nodes</a><a class="step" href="#m10">10. Check that all tasks run on the managers</a></nav><main><header><h1>Docker Swarm on a Local Mac</h1><p class="lead">Configure a Docker Swarm with three managers and three workers on one machine, using Docker-in-Docker containers. Then scale a service, drain nodes and watch Swarm reschedule tasks.</p><svg class="topo" viewBox="0 0 560 190" role="img" aria-label="Cluster: three managers and three workers"><g class="ln"><path d="M110 55H280M280 55H450M110 55L110 135M280 55L280 135M450 55L450 135"/></g>
 <g class="mg"><circle cx="110" cy="55" r="24"/><circle cx="280" cy="55" r="24"/><circle cx="450" cy="55" r="24"/></g><g class="wk"><rect x="88" y="113" width="44" height="44" rx="8"/><rect x="258" y="113" width="44" height="44" rx="8"/><rect x="428" y="113" width="44" height="44" rx="8"/></g>
 <g class="tx" text-anchor="middle"><text x="110" y="59">L</text><text x="280" y="59">M</text><text x="450" y="59">M</text><text class="s" x="110" y="26">docker-desktop</text><text class="s" x="280" y="26">manager-2</text><text class="s" x="450" y="26">manager-3</text><text class="s" x="110" y="180">node-1</text><text class="s" x="280" y="180">node-2</text><text class="s" x="450" y="180">node-3</text></g></svg>
